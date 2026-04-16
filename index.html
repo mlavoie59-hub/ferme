@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Ferme du Petit Chicot | Produits du Terroir</title>
+    <style>
+        /* Couleurs et Style Général */
+        :root {
+            --vert-ferme: #2e7d32;
+            --marron-terre: #5d4037;
+            --beige-fond: #fcfaf5;
+            --blanc: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--beige-fond);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* En-tête */
+        header {
+            background-color: var(--vert-ferme);
+            color: var(--blanc);
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            letter-spacing: 1px;
+        }
+
+        /* Section Principale */
+        .container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 20px;
+        }
+
+        .hero {
+            background-color: var(--blanc);
+            padding: 3rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border-bottom: 5px solid var(--marron-terre);
+        }
+
+        .hero h2 {
+            color: var(--marron-terre);
+        }
+
+        /* Grille de services/produits */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .card {
+            background: var(--blanc);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            color: var(--vert-ferme);
+        }
+
+        /* Pied de page */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            margin-top: 50px;
+            font-size: 0.9rem;
+            color: #777;
+            border-top: 1px solid #ddd;
+        }
+
+        /* Badge "En construction" */
+        .badge {
+            display: inline-block;
+            background: #ff9800;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>La Ferme du Petit Chicot</h1>
+        <p>Authenticité & Nature au cœur de nos terres</p>
+    </header>
+
+    <div class="container">
+        <section class="hero">
+            <span class="badge">Bientôt disponible</span>
+            <h2>Bienvenue à la Ferme !</h2>
+            <p>Nous préparons actuellement une expérience en ligne pour vous faire découvrir nos produits frais, notre élevage et notre passion pour le terroir.</p>
+        </section>
+
+        <div class="grid">
+            <div class="card">
+                <h3>🥦 Légumes Bio</h3>
+                <p>Des récoltes de saison, cultivées avec amour et sans pesticides.</p>
+            </div>
+            <div class="card">
+                <h3>🥚 Œufs Frais</h3>
+                <p>Nos poules sont élevées en plein air pour une qualité exceptionnelle.</p>
+            </div>
+            <div class="card">
+                <h3>🏡 Visite de la Ferme</h3>
+                <p>Prochainement, réservez vos créneaux pour découvrir notre quotidien.</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 La Ferme du Petit Chicot - Tous droits réservés</p>
+        <p>📍 Suivez-nous sur les réseaux pour les mises à jour !</p>
+    </footer>
+
+</body>
+</html>

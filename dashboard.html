@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+  <nav class="sidebar">
+    <h2 class="logo">Menu</h2>
+    <ul>
+      <li><a href="index.html">Accueil</a></li>
+      <li><a href="produits.html">Produits</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+    </ul>
+  </nav>
+
+  <main>
+
+    <section class="form-section">
+      <h2>Statistiques rapides</h2>
+      <p>Total des commandes : <strong id="statNbCmd">0</strong></p>
+      <p>Total des ventes : <strong id="statTotalVentes">0.00 $</strong></p>
+      <p>Produits disponibles : <strong id="statNbProduits">0</strong></p>
+    </section>
+
+    <section class="list-section">
+      <h2>Ventes par produit</h2>
+      <canvas id="chartProduits"></canvas>
+    </section>
+
+    <section class="list-section">
+      <h2>Ventes par jour</h2>
+      <canvas id="chartJours"></canvas>
+    </section>
+
+  </main>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>

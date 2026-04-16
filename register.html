@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Créer un compte</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="login-box">
+    <h2>Créer un compte</h2>
+
+    <input id="new-user" type="text" placeholder="Nom d'utilisateur">
+    <input id="new-pass" type="password" placeholder="Mot de passe">
+
+    <select id="role">
+        <option value="admin">Administrateur</option>
+        <option value="employe">Employé</option>
+    </select>
+
+    <button id="create-btn">Créer le compte</button>
+
+    <p id="msg"></p>
+</div>
+
+<script>
+async function hash(text) {
+    const msgUint8 = new TextEncoder().encode(text);
+    const hashBuffer = await crypto.subtle.digest("SHA-256", msgUint8);
+    const hashArray = Array.from(new Uint8Array(hashBuffer));
+    return hashArray.map(b => b.toString(16).padStart(2, "0")).join("");
+}
+
+if (localStorage.getItem("gc_user")) {
+    document.getElementById("msg").textContent =
+        "Un compte existe déjà. Vous pouvez vous connecter.";
+}
+
+document.getElementById("create-btn").addEventListener("click", async () => {
+    const u = document.getElementById("new-user").value.trim();
+    const p = document.getElementById("new-pass").value.trim();
+    const role = document.getElementById("role").value;
+
+    if (u === "" || p === "") {
+        document.getElementById("msg").textContent = "Veuillez remplir tous les champs.";
+        return;
+    }
+
+    const hashed = await hash(p);
+
+    localStorage.setItem("gc_user", u);
+    localStorage.setItem("gc_pass", hashed);
+    localStorage.setItem("gc_role", role);
+
+    document.getElementById("msg").textContent = "Compte créé avec succès !";
+
+    setTimeout(() => {
+        window.location.href = "login.html";
+    }, 1000);
+});
+</script>
+
+</body>
+</html>

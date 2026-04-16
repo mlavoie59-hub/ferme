@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Réinitialiser le mot de passe</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="login-box">
+    <h2>Réinitialiser le mot de passe</h2>
+
+    <input id="new-pass" type="password" placeholder="Nouveau mot de passe">
+    <button id="reset-btn">Réinitialiser</button>
+
+    <p id="msg"></p>
+</div>
+
+<script>
+async function hash(text) {
+    const msgUint8 = new TextEncoder().encode(text);
+    const hashBuffer = await crypto.subtle.digest("SHA-256", msgUint8);
+    const hashArray = Array.from(new Uint8Array(hashBuffer));
+    return hashArray.map(b => b.toString(16).padStart(2, "0")).join("");
+}
+
+document.getElementById("reset-btn").addEventListener("click", async () => {
+    const p = document.getElementById("new-pass").value.trim();
+
+    if (p === "") {
+        document.getElementById("msg").textContent = "Veuillez entrer un mot de passe.";
+        return;
+    }
+
+    const hashed = await hash(p);
+
+    localStorage.setItem("gc_pass", hashed);
+
+    document.getElementById("msg").textContent = "Mot de passe mis à jour !";
+
+    setTimeout(() => {
+        window.location.href = "login.html";
+    }, 1000);
+});
+</script>
+
+</body>
+</html>
